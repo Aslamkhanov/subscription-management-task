@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: subscription-management-service
+
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/subscriptions}
+    username: ${DB_USERNAME:test}
+    password: ${DB_PASSWORD:test}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    show-sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    publisher-confirm-type: correlated
+    template:
+      retry:
+        enabled: false
+
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2s
+
+server:
+  port: 8080
+
+
+app:
+  billing:
+    cron: "0 0 0 * * *"
+  outbox:
+    interval: 5000
